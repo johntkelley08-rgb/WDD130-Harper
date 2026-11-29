@@ -1,0 +1,329 @@
+/* ===== Starforge Knights: Storefront ===== */
+:root {
+    --primary: #0B0F19;
+    --secondary: #1E293B;
+    --accent1: #38BDF8;
+    --accent2: #F59E0B;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --syndicate: #E11D48;
+    --heading-font: "Orbitron", sans-serif;
+    --body-font: "Inter", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--primary);
+    color: var(--text);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    line-height: 1.25;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== Header & Navigation ===== */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 2rem;
+    background-color: var(--secondary);
+    border-bottom: 2px solid var(--accent1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+.logo img {
+    width: 60px;
+    border-radius: 6px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: var(--accent1);
+}
+
+nav a.active {
+    color: var(--accent1);
+    border-bottom-color: var(--accent1);
+}
+
+/* ===== Page Hero ===== */
+.store-hero {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    background: linear-gradient(180deg, var(--secondary), var(--primary));
+}
+
+.store-hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.25rem;
+    color: var(--accent1);
+}
+
+.store-hero p {
+    max-width: 650px;
+    margin: 0 auto 1.5rem;
+    color: var(--muted);
+}
+
+.jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.jump-links a {
+    color: var(--accent2);
+    text-decoration: none;
+    border: 1px solid var(--accent2);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+
+.jump-links a:hover {
+    background-color: var(--accent2);
+    color: var(--primary);
+}
+
+/* ===== Catalog Sections ===== */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.catalog,
+.perks {
+    padding: 2rem 1.5rem;
+}
+
+.catalog h2,
+.perks h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+}
+
+.vanguard h2 {
+    color: var(--accent1);
+}
+
+.syndicate h2 {
+    color: var(--syndicate);
+}
+
+.faction-tag {
+    margin-top: 0;
+    color: var(--muted);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* ===== Product Cards (matches wireframe: name, image, price, description, button) ===== */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--secondary);
+    border: 1px solid #334155;
+    border-top: 4px solid var(--accent1);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.syndicate .product-card,
+.syndicate-card {
+    border-top-color: var(--syndicate);
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+}
+
+.syndicate .product-card:hover,
+.syndicate-card:hover {
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+}
+
+.product-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    text-align: center;
+    min-height: 2.5em;
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+}
+
+.faction-label {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    color: var(--accent1);
+}
+
+.syndicate-card .faction-label {
+    color: var(--syndicate);
+}
+
+.price {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent2);
+}
+
+.type {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.desc {
+    flex-grow: 1;
+    font-size: 0.9rem;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent1);
+    color: var(--primary);
+    font-family: var(--body-font);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.product-card button:hover {
+    background-color: var(--accent2);
+}
+
+/* ===== First-Party Perks ===== */
+.perks {
+    text-align: center;
+}
+
+.perks > p {
+    color: var(--muted);
+}
+
+.tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.tier {
+    background-color: var(--secondary);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.tier.featured {
+    border: 2px solid var(--accent2);
+}
+
+.tier h3 {
+    margin-top: 0;
+    color: var(--accent1);
+}
+
+.tier-price {
+    font-family: var(--heading-font);
+    font-size: 1.2rem;
+    color: var(--accent2);
+}
+
+.tier ul {
+    padding-left: 1.2rem;
+}
+
+/* ===== Footer ===== */
+footer {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: var(--secondary);
+    border-top: 2px solid var(--accent1);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0.25rem 0;
+}
+
+/* ===== Small Screens ===== */
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .store-hero h1 {
+        font-size: 1.6rem;
+    }
+}
